@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDIO TOMO｜横山友則（ふーぴょん・揚げパンブラザーズ）</title>
+<meta name="description" content="STUDIO TOMO代表・横山友則の公式ページ。キャラクター「ふーぴょん」「揚げパンブラザーズ」、ゲーム、小説『学校給食未来録』、グッズとお仕事のご案内。">
+<meta property="og:title" content="STUDIO TOMO｜横山友則">
+<meta property="og:description" content="給食の現場から生まれたキャラクターと物語。ふーぴょん／揚げパンブラザーズ／ゲーム／小説">
+<meta property="og:image" content="https://studiotomo1976.github.io/lp/img/fupyon.jpg">
+<meta property="og:url" content="https://studiotomo1976.github.io/lp/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#38a8e8; --sky-dark:#1f7fc1; --sky-pale:#e8f5fd; --ink:#23404f;
+    --muted:#5b7a8a; --card:#ffffff; --line:#cfe9f8; --accent:#ff9f2e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;
+    color:var(--ink); line-height:1.75;
+    background:linear-gradient(180deg,#bfe6fb 0%,#e8f5fd 220px,#f4fbff 100%);
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px 56px}
+  /* ヒーロー */
+  .hero{text-align:center;padding:36px 8px 8px}
+  .hero img.hero-chara{width:min(240px,62vw);height:auto;filter:drop-shadow(0 10px 18px rgba(31,127,193,.25))}
+  .hero .studio{font-size:.95rem;font-weight:700;letter-spacing:.35em;color:var(--sky-dark);margin-top:10px}
+  .hero h1{font-size:2rem;font-weight:800;line-height:1.3;margin-top:2px}
+  .hero .name{font-size:1.05rem;font-weight:700;color:var(--muted);margin-top:4px}
+  .hero .catch{font-size:1.12rem;font-weight:800;margin-top:16px;line-height:1.7}
+  .hero .catch-sub{font-size:.92rem;color:var(--muted);margin-top:6px}
+  /* セクション共通 */
+  section{margin-top:30px}
+  .sec-title{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800;margin:0 4px 12px}
+  .sec-title::before{content:"";width:10px;height:26px;border-radius:6px;background:var(--sky)}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 6px 16px rgba(56,168,232,.10)}
+  .card + .card{margin-top:14px}
+  .card h3{font-size:1.12rem;font-weight:800;line-height:1.5}
+  .card p{font-size:.95rem;margin-top:6px}
+  .card .tag{display:inline-block;background:var(--sky-pale);color:var(--sky-dark);font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+  .work-img{display:block;margin:4px auto 10px;height:auto;max-width:100%}
+  .work-img.tall{max-height:300px;width:auto}
+  /* ボタン */
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;
+    background:var(--sky);color:#fff;font-weight:800;font-size:1rem;text-decoration:none;
+    border-radius:999px;padding:12px 18px;margin-top:14px;box-shadow:0 6px 14px rgba(56,168,232,.35)}
+  .btn.sub{background:#fff;color:var(--sky-dark);border:2px solid var(--sky);box-shadow:none}
+  .btn.orange{background:var(--accent);box-shadow:0 6px 14px rgba(255,159,46,.35)}
+  .btn:active{transform:scale(.98)}
+  /* プロフィール */
+  .profile-head{display:flex;gap:14px;align-items:center}
+  .profile-head img{width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid var(--line)}
+  .profile-head .pname{font-size:1.2rem;font-weight:800}
+  .profile-head .prole{font-size:.85rem;color:var(--muted);line-height:1.6}
+  .plist{list-style:none;margin-top:14px}
+  .plist li{padding:9px 2px;border-top:1px dashed var(--line);font-size:.93rem}
+  .plist li b{color:var(--sky-dark)}
+  /* サービス */
+  .svc{display:flex;gap:12px;align-items:flex-start}
+  .svc + .svc{margin-top:16px}
+  .svc .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800}
+  .svc h3{font-size:1.05rem}
+  .svc p{font-size:.9rem;color:var(--muted);margin-top:2px}
+  .free-note{background:var(--sky-pale);border-radius:16px;padding:12px 14px;margin-top:18px;font-size:.93rem;font-weight:700;text-align:center}
+  /* SNS */
+  .sns-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sns-grid .btn{margin-top:0;font-size:.92rem;min-height:50px;padding:10px 8px}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 1. ヒーロー ===== -->
+  <header class="hero">
+    <img class="hero-chara" src="img/fupyon.jpg" alt="ふーぴょん" width="512" height="512">
+    <div class="studio">STUDIO TOMO</div>
+    <h1>好きを、力にする。</h1>
+    <!-- [CHACHA-DRAFT] ヒーローのキャッチコピー：茶々の下書き到着後に差し替える -->
+    <p class="name">横山 友則（よこやま とものり）</p>
+    <!-- [CHACHA-DRAFT] キャッチ補足の一文：茶々の下書き到着後に差し替える -->
+    <p class="catch-sub">給食の現場から生まれたキャラクターと物語をお届けしています。</p>
+  </header>
+
+  <!-- ===== 2. プロフィール ===== -->
+  <section>
+    <h2 class="sec-title">プロフィール</h2>
+    <div class="card">
+      <div class="profile-head">
+        <img src="img/profile.jpg" alt="横山友則とふーぴょん" width="1080" height="1080">
+        <div>
+          <div class="pname">横山 友則</div>
+          <div class="prole">STUDIO TOMO 代表<br>栄養士／給食会社 取締役執行役員</div>
+        </div>
+      </div>
+      <!-- [CHACHA-DRAFT] プロフィール紹介文：茶々の下書き到着後に差し替える -->
+      <ul class="plist">
+        <li>給食歴 <b>30年</b>・栄養士歴 <b>29年</b>。学校給食の現場から、経営・人事・研修の仕事へ。</li>
+        <li>人事部長として、4年で <b>1,500人を超える採用</b> に携わってきました。</li>
+        <li>46歳で <b>京都芸術大学</b> に入学し、イラストとデザインを学びました。</li>
+        <li>いまはキャラクター・ゲーム・小説を作りながら、NPO「16歳の仕事塾」の講師として高校生に「好きを力にする」話を届けています。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 3. 作品 ===== -->
+  <section>
+    <h2 class="sec-title">作品</h2>
+
+    <div class="card">
+      <span class="tag">代表作キャラクター</span>
+      <img class="work-img tall" src="img/fupyon.jpg" alt="ふーぴょん" width="512" height="512">
+      <h3>ふーぴょん</h3>
+      <!-- [CHACHA-DRAFT] ふーぴょん紹介文：茶々の下書き到着後に差し替える -->
+      <p>白衣を着たうさぎのキャラクター。給食会社の公式キャラとして生まれ、仲間の「ふーぴょんクルー」と一緒に、給食の楽しさを伝えています。</p>
+      <a class="btn sub" href="https://www.instagram.com/fu_pyon_crew" target="_blank" rel="noopener">Instagram @fu_pyon_crew</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">キャラクター</span>
+      <img class="work-img tall" src="img/sugar.jpg" alt="あげぱんちゃん（揚げパンブラザーズ）" width="665" height="1230">
+      <h3>揚げパンブラザーズ（AGEPAN BROS.）</h3>
+      <!-- [CHACHA-DRAFT] 揚げパンブラザーズ紹介文：茶々の下書き到着後に差し替える -->
+      <p>給食の人気者・揚げパンの4兄弟。長男あげぱんちゃん、長女きなこぱんちゃん、次男ココアぱんちゃん、次女まっちゃぱんちゃん。「今日の給食も楽しみ！」</p>
+      <a class="btn sub" href="https://studiotomo1976.github.io/FC/#agepan" target="_blank" rel="noopener">キャラクター図鑑を見る</a>
+      <a class="btn sub" href="https://www.instagram.com/agepan_bros" target="_blank" rel="noopener">Instagram @agepan_bros</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">ゲーム</span>
+      <h3>ブラウザゲーム 10作品</h3>
+      <!-- [CHACHA-DRAFT] ゲーム紹介文：茶々の下書き到着後に差し替える -->
+      <p>「50歳のおっさん人事部長が知識ゼロからゲームを作る。」知識ゼロからAIと一緒に作った、スマホでも遊べるブラウザゲームを公開中です。</p>
+      <a class="btn" href="https://studiotomo1976.github.io/FC/" target="_blank" rel="noopener">ゲームで遊ぶ（FCサイト）</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">小説</span>
+      <h3>学校給食未来録</h3>
+      <!-- [CHACHA-DRAFT] 小説紹介文：茶々の下書き到着後に差し替える -->
+      <p>もしも学校給食の栄養士が異世界に転生したら——。給食の知識と現場の知恵で異世界を救う物語。「小説家になろう」で連載中、Threadsでは毎日18:00に連載しています。</p>
+      <a class="btn" href="https://ncode.syosetu.com/n4266lj/" target="_blank" rel="noopener">小説家になろうで読む</a>
+    </div>
+  </section>
+
+  <!-- ===== 4. ショップ・スタンプ ===== -->
+  <section>
+    <h2 class="sec-title">ショップ・スタンプ</h2>
+    <div class="card">
+      <h3>グッズ（SUZURI）</h3>
+      <p>ふーぴょんや揚げパンブラザーズのグッズを販売しています。</p>
+      <a class="btn orange" href="https://suzuri.jp/STUDIOTOMO/products" target="_blank" rel="noopener">SUZURI ショップを見る</a>
+    </div>
+    <div class="card">
+      <h3>LINEスタンプ</h3>
+      <p>毎日のトークで使えるスタンプを販売中です。</p>
+      <a class="btn sub" href="https://line.me/S/sticker/49822562" target="_blank" rel="noopener">ふーぴょんのふんわりスタンプ</a>
+      <a class="btn sub" href="https://store.line.me/stickershop/product/38552347" target="_blank" rel="noopener">あげぱんちゃんの毎日スタンプ（全40種）</a>
+      <a class="btn sub" href="https://store.line.me/stickershop/product/38552355" target="_blank" rel="noopener">しろっぷの毎日使えるスタンプ（全40種）</a>
+      <a class="btn sub" href="https://store.line.me/stickershop/product/38559997" target="_blank" rel="noopener">キツネの毎日スタンプ（全40種）</a>
+    </div>
+  </section>
+
+  <!-- ===== 5. サービス ===== -->
+  <section>
+    <h2 class="sec-title">お仕事のご案内</h2>
+    <div class="card">
+      <div class="svc">
+        <div class="num">1</div>
+        <div>
+          <h3>キャラクター制作</h3>
+          <p>企業・学校・地域のマスコットキャラクターの企画・制作。給食現場を知る制作者ならではの、現場で愛されるキャラを作ります。</p>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="num">2</div>
+        <div>
+          <h3>コンテンツ制作</h3>
+          <p>小説・漫画・動画・ゲームなどのコンテンツ制作。キャラクターと物語で、伝えたいことを「見たくなる形」にします。</p>
+        </div>
+      </div>
+      <div class="svc">
+        <div class="num">3</div>
+        <div>
+          <h3>学校給食コンサルティング</h3>
+          <p>給食歴30年の現場経験をもとに、学校給食の運営・人材・発信のお手伝いをします。</p>
+        </div>
+      </div>
+      <div class="free-note">初回のご相談（60分）は無料です。お気軽にどうぞ。</div>
+      <!-- [CHACHA-DRAFT] 相談導線の文言：茶々の下書き到着後に差し替える -->
+      <a class="btn" href="https://studiotomo.my.canva.site/" target="_blank" rel="noopener">公式サイトから相談する</a>
+    </div>
+  </section>
+
+  <!-- ===== 6. SNS ===== -->
+  <section>
+    <h2 class="sec-title">SNS</h2>
+    <div class="sns-grid">
+      <a class="btn" href="https://www.threads.com/@studiotomo2025" target="_blank" rel="noopener">Threads</a>
+      <a class="btn" href="https://www.instagram.com/studiotomo2025" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn sub" href="https://www.instagram.com/fu_pyon_crew" target="_blank" rel="noopener">ふーぴょんクルー</a>
+      <a class="btn sub" href="https://www.instagram.com/agepan_bros" target="_blank" rel="noopener">揚げパンブラザーズ</a>
+    </div>
+  </section>
+
+  <footer>© STUDIO TOMO</footer>
+</div>
+</body>
+</html>
