@@ -197,9 +197,9 @@ dialog.gm-reader::backdrop { background: var(--gm-ink); }
 .comictxt h2 span { display: inline-block; }
 :is(.hero, .after) .actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
+  grid-template-columns: repeat(4, minmax(0,1fr));
   gap: 13px 9px;
-  width: min(45vw, 446px);
+  width: min(45vw, 508px);
 }
 .after .actions { margin-inline: auto; }
 :is(.hero, .after) .actions .btn {
@@ -212,7 +212,7 @@ dialog.gm-reader::backdrop { background: var(--gm-ink); }
 }
 :is(.hero, .after) .actions .primary .ic:last-child { display: none; }
 :is(.hero, .after) .actions .secondary { grid-column: 1 / -1; min-height: 44px; }
-@media (max-width: 820px) {
+@media (max-width: 1000px) {
   :is(.hero, .after) .actions .primary .ic { display: none; }
   :is(.hero, .after) .actions { gap: 12px 6px; }
 }

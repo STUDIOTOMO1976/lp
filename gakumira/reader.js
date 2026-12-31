@@ -3,6 +3,7 @@
   const chapters = {
     1: {name: '池尻の坂道と筑前煮', count: 8, path: 'assets/comic/'},
     2: {name: '浅草寺の人形焼きと入社式', count: 10, path: 'assets/comic2/'},
+    3: {name: '玉ねぎ山とはじめての大ピンチ', count: 12, path: 'assets/comic3/'},
     4: {name: 'モナカアイスとふーぴょん起動', count: 12, path: 'assets/comic4/'}
   };
   const parsePage = (hash = location.hash) => {
