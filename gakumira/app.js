@@ -27,8 +27,8 @@ const pic=$('#keyart'),source=$('.picture source');
 function change(by){
  index=(index+by+slides.length)%slides.length;
  const [name,label,pos]=slides[index];
- source.srcset='assets/art/'+(index===0?'river-s':name)+'.webp';
- pic.src='assets/art/'+name+'.webp';pic.alt=label;
+ source.srcset='assets/art/'+(index===0?'river-s':name)+'.webp?v=gm270101a';
+ pic.src='assets/art/'+name+'.webp?v=gm270101a';pic.alt=label;
  pic.style.objectPosition='50% '+pos;
  $('.artnum b').textContent='0'+(index+1);
 }
@@ -48,13 +48,23 @@ const displayPerson=selected=>{
 items.forEach(item=>{$('summary',item).addEventListener('click',e=>{e.preventDefault();displayPerson(item)})});
 displayPerson(items[0]);
 const map=$('#mapView'),zoom=$('.zoomMap'),wrap=$('.mapwrap');
-all('.showMap').forEach(b=>b.onclick=()=>{map.showModal();wrap.classList.remove('zoom');zoom.setAttribute('aria-pressed','false');wrap.scrollLeft=Math.max(0,(wrap.scrollWidth-wrap.clientWidth)/2);wrap.scrollTop=0;});
-zoom.onclick=()=>{
- const scale=wrap.classList.toggle('zoom');
- zoom.setAttribute('aria-pressed',String(scale));
- wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)/2;
- wrap.scrollTop=(wrap.scrollHeight-wrap.clientHeight)/2;
-};
+const mapImg=$('img',wrap);
+function mapZoom(on){
+  const vw=wrap.clientWidth, vh=wrap.clientHeight;
+  const x=(wrap.scrollLeft+vw/2)/Math.max(1,wrap.scrollWidth);
+  const y=(wrap.scrollTop+vh/2)/Math.max(1,wrap.scrollHeight);
+  wrap.classList.toggle('zoom',on);
+  zoom.setAttribute('aria-pressed',String(on));
+  zoom.setAttribute('aria-label',on?'相関図を縮小':'相関図を拡大');
+  wrap.scrollLeft=on?Math.max(0,x*wrap.scrollWidth-vw/2):0;
+  wrap.scrollTop=Math.max(0,y*wrap.scrollHeight-vh/2);
+}
+all('.showMap').forEach(b=>b.onclick=()=>{
+  if(typeof map.showModal!=='function'){location.href=$('img',$('.thumb')).currentSrc;return;}
+  mapImg.loading='eager';
+  map.showModal();mapZoom(false);wrap.scrollTop=0;
+});
+zoom.onclick=()=>mapZoom(!wrap.classList.contains('zoom'));
 $('.closeMap').onclick=()=>map.close();
 map.addEventListener('click',e=>{if(e.target!==map)return;let b=map.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)map.close()});
 const search=$('#search'),chapters=all('.chapter'),expand=$('#allchapters'),status=$('.found');

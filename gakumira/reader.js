@@ -74,8 +74,7 @@
     img.alt = chapters[chapter].name + '　' + (i + 1) + 'ページ';
     const wait = document.createElement('div');
     wait.className = 'gm-reader__wait';
-    const url = chapters[chapter].path + String(i + 1).padStart(2, '0') + '.webp'
-              + (chapter === 1 && i >= 4 ? '?v=interview2' : '');
+    const url = chapters[chapter].path + String(i + 1).padStart(2, '0') + '.webp?v=gm270101a';
     function load() {
       wait.textContent = '読み込み中…';
       wait.hidden = false;
