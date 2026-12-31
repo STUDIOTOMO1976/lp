@@ -1,0 +1,193 @@
+/* 学校給食未来録 · 第1話 */
+html.gm-reader-lock, html.gm-reader-lock body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+dialog.gm-reader {
+  --gm-ink: #142333;
+  --gm-paper: #fff9ee;
+  --gm-accent: #ef9058;
+  --gm-rule: rgb(255 249 238 / 17%);
+  --gm-left: max(14px, env(safe-area-inset-left));
+  --gm-right: max(14px, env(safe-area-inset-right));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--gm-ink);
+  color: var(--gm-paper);
+  color-scheme: dark;
+  font: 500 15px/1.45 system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  writing-mode: horizontal-tb;
+  letter-spacing: .025em;
+  text-align: left;
+  direction: ltr;
+  -webkit-text-size-adjust: 100%;
+}
+dialog.gm-reader:not([open]), .gm-reader [hidden] { display: none !important; }
+dialog.gm-reader[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
+dialog.gm-reader::backdrop { background: var(--gm-ink); }
+.gm-reader, .gm-reader * { box-sizing: border-box; }
+.gm-reader :is(button, a) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  appearance: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.gm-reader :is(button, a)::before, .gm-reader :is(button, a)::after { content: none; }
+.gm-reader button:disabled { opacity: .34; cursor: default; }
+.gm-reader :focus-visible { outline: 2px solid var(--gm-accent); outline-offset: -3px; }
+.gm-reader :is(button:enabled, a):active { background: rgb(255 249 238 / 14%); }
+@media (hover: hover) {
+  .gm-reader :is(button:enabled, a):hover { background: rgb(255 249 238 / 9%); }
+}
+.gm-reader svg {
+  display: block; flex: none; width: 21px; height: 21px;
+  fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.gm-reader__head, .gm-reader__foot {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gm-left) var(--gm-right);
+  background: var(--gm-ink);
+}
+.gm-reader__head {
+  padding-block: calc(6px + env(safe-area-inset-top)) 6px;
+  border-bottom: 1px solid var(--gm-rule);
+  gap: 8px;
+}
+.gm-reader__title {
+  display: flex; align-items: baseline; gap: 14px;
+  min-width: 0; margin: 0 auto 0 0; line-height: 1.4;
+}
+.gm-reader__chapter { flex: none; font-size: 13px; color: var(--gm-accent); }
+.gm-reader__name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 600 18px/1.5 "Yu Mincho", "Hiragino Mincho ProN", serif;
+  letter-spacing: .05em;
+}
+.gm-reader .gm-reader__mode { font-size: 14px; }
+.gm-reader .gm-reader__mode[aria-pressed="true"] { color: var(--gm-accent); }
+.gm-reader .gm-reader__close { font-size: 14px; }
+.gm-reader__rule { width: 1px; height: 20px; flex: none; background: var(--gm-rule); }
+.gm-reader__stage {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  overflow-anchor: none;
+  min-width: 0; min-height: 0;
+  margin-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  background: #0d1926;
+  scrollbar-width: thin; scrollbar-color: #647480 transparent;
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.gm-reader__stage:not(.gm-reader--zoomed):not(.gm-reader--vertical) { touch-action: pinch-zoom; }
+.gm-reader__stage.gm-reader--zoomed { cursor: grab; }
+.gm-reader__stage.gm-reader--zoomed:active { cursor: grabbing; }
+.gm-reader__rail {
+  width: var(--gm-page-width, 100%);
+  min-height: 100%;
+  display: flex; flex-direction: column;
+  gap: 10px;
+  margin-inline: auto;
+}
+.gm-reader__page {
+  flex: none;
+  position: relative;
+  width: 100%; aspect-ratio: 2 / 3;
+  background: #203040;
+  overflow: hidden;
+  box-shadow: 0 0 16px #060d153d;
+}
+.gm-reader__page:first-child, .gm-reader__stage:not(.gm-reader--vertical) .gm-reader__page { margin-top: auto; }
+.gm-reader__page:last-child, .gm-reader__stage:not(.gm-reader--vertical) .gm-reader__page { margin-bottom: auto; }
+.gm-reader .gm-reader__image {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  object-fit: contain; box-shadow: none;
+  pointer-events: none;
+}
+.gm-reader__wait {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  color: var(--gm-paper); font-size: 13px;
+}
+.gm-reader .gm-reader__retry { border: 1px solid currentColor; }
+.gm-reader__foot {
+  justify-content: center;
+  gap: clamp(6px, 2.3vw, 30px);
+  padding-block: 6px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--gm-rule);
+  font-variant-numeric: tabular-nums;
+  position: relative;
+}
+.gm-reader__meter { position: absolute; top: -1px; right: 0; height: 2px; background: var(--gm-accent); }
+.gm-reader .gm-reader__turn { min-width: 92px; font-size: 15px; }
+.gm-reader .gm-reader__source { color: var(--gm-accent); font-size: 13px; line-height: 1.35; }
+.gm-reader .gm-reader__source svg { width: 17px; height: 17px; }
+.gm-reader__count {
+  min-width: 54px;
+  text-align: center;
+  direction: ltr;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.gm-reader__zoom { display: flex; align-items: center; }
+.gm-reader__zoom button { padding: 0; }
+.gm-reader .gm-reader__percent { font-size: 13px; min-width: 48px; }
+.gm-reader .gm-reader__percent:disabled { opacity: .9; }
+.gm-reader__break { display: none; }
+@media (max-width: 580px), (max-height: 500px) {
+  dialog.gm-reader { --gm-left: max(6px, env(safe-area-inset-left)); --gm-right: max(6px, env(safe-area-inset-right)); }
+  .gm-reader__head { padding-block: calc(2px + env(safe-area-inset-top)) 2px; gap: 2px; }
+  .gm-reader__title { gap: 8px; padding-left: 6px; }
+  .gm-reader__chapter { font-size: 12px; }
+  .gm-reader__name { font-size: 15px; letter-spacing: .015em; }
+  .gm-reader .gm-reader__close span, .gm-reader__foot .gm-reader__rule { display: none; }
+  .gm-reader .gm-reader__mode { padding: 0 8px; gap: 5px; font-size: 13px; }
+  .gm-reader__foot { justify-content: space-between; gap: 0; padding-block: 2px calc(2px + env(safe-area-inset-bottom)); }
+  .gm-reader .gm-reader__turn { min-width: 70px; padding: 0 5px; gap: 4px; font-size: 14px; }
+  .gm-reader .gm-reader__source { min-width: 70px; padding: 0 3px; font-size: 12px; }
+  .gm-reader__source svg { display: none !important; }
+  .gm-reader__break { display: initial; }
+  .gm-reader__count { min-width: 44px; font-size: 13px; }
+  .gm-reader .gm-reader__percent { min-width: 44px; font-size: 12px; }
+}
+@media (max-width: 345px) {
+  .gm-reader .gm-reader__mode svg { display: none; }
+  .gm-reader .gm-reader__turn, .gm-reader .gm-reader__source { min-width: 58px; padding: 0 1px; gap: 2px; }
+  .gm-reader .gm-reader__turn svg { width: 16px; }
+  .gm-reader .gm-reader__source { font-size: 11px; }
+  .gm-reader__name { font-size: 14px; }
+}
