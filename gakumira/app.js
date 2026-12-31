@@ -49,20 +49,21 @@ items.forEach(item=>{$('summary',item).addEventListener('click',e=>{e.preventDef
 displayPerson(items[0]);
 const map=$('#mapView'),zoom=$('.zoomMap'),wrap=$('.mapwrap');
 const mapImg=$('img',wrap);
-function mapZoom(on){
-  const vw=wrap.clientWidth, vh=wrap.clientHeight;
-  const x=(wrap.scrollLeft+vw/2)/Math.max(1,wrap.scrollWidth);
-  const y=(wrap.scrollTop+vh/2)/Math.max(1,wrap.scrollHeight);
+function mapZoom(on,opening=false){
   wrap.classList.toggle('zoom',on);
   zoom.setAttribute('aria-pressed',String(on));
-  zoom.setAttribute('aria-label',on?'相関図を縮小':'相関図を拡大');
-  wrap.scrollLeft=on?Math.max(0,x*wrap.scrollWidth-vw/2):0;
-  wrap.scrollTop=Math.max(0,y*wrap.scrollHeight-vh/2);
+  zoom.setAttribute('aria-label',on?'相関図を全体表示':'相関図を拡大');
+  $('span',zoom).textContent=on?'全体表示':'拡大';
+  // Start the enlarged phone view at Shiina, with the family to her left.
+  const focus=opening ? 0.55 : 0.5;
+  wrap.scrollLeft=on ? wrap.scrollWidth*focus-wrap.clientWidth/2 : 0;
+  wrap.scrollTop=on&&!opening ? (wrap.scrollHeight-wrap.clientHeight)/2 : 0;
 }
 all('.showMap').forEach(b=>b.onclick=()=>{
   if(typeof map.showModal!=='function'){location.href=$('img',$('.thumb')).currentSrc;return;}
   mapImg.loading='eager';
-  map.showModal();mapZoom(false);wrap.scrollTop=0;
+  map.showModal();
+  mapZoom(matchMedia('(max-width:760px) and (orientation:portrait)').matches,true);
 });
 zoom.onclick=()=>mapZoom(!wrap.classList.contains('zoom'));
 $('.closeMap').onclick=()=>map.close();
