@@ -1,4 +1,4 @@
-/* 学校給食未来録 · 第1話 */
+/* 学校給食未来録 · 漫画 */
 html.gm-reader-lock, html.gm-reader-lock body {
   overflow: hidden !important;
   overscroll-behavior: none;
@@ -190,4 +190,23 @@ dialog.gm-reader::backdrop { background: var(--gm-ink); }
   .gm-reader .gm-reader__turn svg { width: 16px; }
   .gm-reader .gm-reader__source { font-size: 11px; }
   .gm-reader__name { font-size: 14px; }
+}
+
+/* Both comic episodes and the original novel stay accessible at first glance. */
+:is(.hero, .after) .actions .btn { padding-inline: clamp(12px, 1.3vw, 22px); white-space: nowrap; }
+#comic2 { border-top: 1px solid #f3d9a447; }
+@media (max-width: 1200px) {
+  :is(.hero, .after) .actions .btn .ic:last-child { display: none; }
+}
+@media (min-width: 681px) and (max-width: 850px), (max-width: 475px) {
+  :is(.hero, .after) .actions .btn { padding-inline: 9px; font-size: 13px; gap: 5px; }
+  :is(.hero, .after) .actions .btn .ic:first-child { width: 17px; height: 17px; }
+}
+@media (min-width: 681px) and (max-width: 765px), (max-width: 405px) {
+  :is(.hero, .after) .actions { gap: 7px; }
+  :is(.hero, .after) .actions .btn { font-size: 12px; padding-inline: 9px; }
+  :is(.hero, .after) .actions .secondary .ic:first-child { display: none; }
+}
+@media (max-width: 340px) {
+  :is(.hero, .after) .actions .btn .ic:first-child { display: none; }
 }
