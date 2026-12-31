@@ -2,7 +2,8 @@
   'use strict';
   const chapters = {
     1: {name: '池尻の坂道と筑前煮', count: 8, path: 'assets/comic/'},
-    2: {name: '浅草寺の人形焼きと入社式', count: 10, path: 'assets/comic2/'}
+    2: {name: '浅草寺の人形焼きと入社式', count: 10, path: 'assets/comic2/'},
+    4: {name: 'モナカアイスとふーぴょん起動', count: 12, path: 'assets/comic4/'}
   };
   const parsePage = (hash = location.hash) => {
     const match = /^#manga\/(\d+)(?:\/([1-9]\d*))?$/.exec(hash);
@@ -166,6 +167,17 @@
       N = chapters[id].count;
       part('chapter').textContent = '第' + id + '話';
       part('name').textContent = chapters[id].name;
+      const following = id + 1;
+      const label = '第' + following + '話';
+      if (chapters[following]) {
+        sequel.href = '#manga/' + following;
+        sequel.setAttribute('aria-label', '漫画' + label + '「' + chapters[following].name + '」へ');
+        sequel.querySelector('span').lastChild.textContent = label + 'へ';
+      } else {
+        novel.href = 'https://ncode.syosetu.com/n4266lj/' + following + '/';
+        novel.setAttribute('aria-label', '続きは原作小説の' + label + 'へ');
+        novel.querySelector('span').lastChild.textContent = '小説' + label + 'へ';
+      }
       rail.replaceChildren();
       pages = Array.from({length: N}, makePage);
     }
