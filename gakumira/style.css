@@ -436,3 +436,10 @@ footer{padding:33px 0}
  .relations-art img{aspect-ratio:1024 / 3290;height:auto}
 }
 @media (max-height:460px){#mapView{padding:4px 8px}#mapView .mapbar{margin:0}#mapView>a{margin:5px 0 1px}#mapView .mapwrap{max-height:calc(96vh - 94px);max-height:calc(96dvh - 94px)}}
+@media (min-width:761px) {
+ #mapView .mapwrap:not(.zoom) img {
+   width:min(100%,calc((96vh - 148px) * 1.5873));
+   width:min(100%,calc((96dvh - 148px) * 1.5873));
+   margin-inline:auto;
+ }
+}
