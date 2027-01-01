@@ -74,7 +74,7 @@
     img.alt = chapters[chapter].name + '　' + (i + 1) + 'ページ';
     const wait = document.createElement('div');
     wait.className = 'gm-reader__wait';
-    const url = chapters[chapter].path + String(i + 1).padStart(2, '0') + '.webp?v=' + (chapter === 1 ? 'gm270101ep1b' : chapter === 2 ? 'gm270101ep2b' : chapter === 3 ? 'gm270101ep3b' : 'gm270101a');
+    const url = chapters[chapter].path + String(i + 1).padStart(2, '0') + '.webp?v=' + (chapter === 1 ? 'gm270101ep1b' : chapter === 2 ? 'gm270101ep2b' : chapter === 3 ? 'gm270101ep3b' : chapter === 4 ? 'gm270101ep4b' : 'gm270101a');
     function load() {
       wait.textContent = '読み込み中…';
       wait.hidden = false;
